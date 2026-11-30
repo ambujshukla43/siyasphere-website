@@ -37,3 +37,6 @@ next-env.d.ts
 
 # logs
 dev.log
+
+# Local portfolio videos and assets (never commit)
+/portfolio/
