@@ -33,6 +33,13 @@ export default function Footer() {
               <Logo className="gap-0" />
             </Link>
 
+            <a
+              href="mailto:contact@siyasphere.in"
+              className="block text-sm text-gray-400 hover:text-primary-400 transition-colors"
+            >
+              contact@siyasphere.in
+            </a>
+
             {/* Social Links - Logo Only */}
             <div className="flex gap-4 mt-6">
               {/* LinkedIn Logo Link */}

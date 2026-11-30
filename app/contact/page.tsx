@@ -32,6 +32,14 @@ export default function ContactPage() {
               <div className="text-gray-400 leading-relaxed text-xs md:text-sm space-y-1">
                 <p>BM99 Sukhliya, Indore</p>
                 <p>MP 452010, India</p>
+                <p className="pt-2">
+                  <a
+                    href="mailto:contact@siyasphere.in"
+                    className="text-[#7FC6C4] hover:underline underline-offset-4"
+                  >
+                    contact@siyasphere.in
+                  </a>
+                </p>
                 <p className="pt-2 text-gray-500">UDYAM-MP-23-0206346</p>
               </div>
             </div>

@@ -526,7 +526,7 @@ export const solutions: Solution[] = [
       {
         question: "What does a lean early-stage GTM stack look like?",
         answer:
-          "For one pre-revenue startup we used Apollo.io for prospecting and sequencing, Seamless AI for verification, Clay for ICP scoring, and HubSpot's free CRM. That stack took the company from $0 to $480K ARR in 5.5 months.",
+          "For one seed-stage startup we used Apollo.io for prospecting, contact data and sequencing, Clay for ICP scoring, Sales Navigator for research, and HubSpot's free CRM, for under $1,000 a month. That team closed $480K in contracted ARR in 5.5 months.",
       },
     ],
   },

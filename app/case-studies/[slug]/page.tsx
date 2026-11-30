@@ -189,6 +189,20 @@ export default function CaseStudyPage({ params }: Props) {
                 </ul>
               </section>
 
+              {cs.lessons && cs.lessons.length > 0 && (
+                <section>
+                  <h2 className="text-2xl font-bold text-white mb-4">What didn&apos;t work at first</h2>
+                  <ul className="space-y-3">
+                    {cs.lessons.map((l) => (
+                      <li key={l} className="flex gap-3 text-gray-300 leading-relaxed">
+                        <span className="mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0 bg-gray-500" />
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               <section
                 className="rounded-2xl border-l-4 p-6"
                 style={{ borderColor: color, background: "#0D1427" }}

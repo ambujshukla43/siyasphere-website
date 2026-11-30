@@ -125,7 +125,7 @@ const faqs = [
   {
     question: "What should an early-stage B2B SaaS GTM stack include?",
     answer:
-      "Keep it lean: a CRM such as HubSpot, a prospecting and sequencing tool such as Apollo.io, and a way to verify and score contacts such as Clay or Seamless AI. In one SiyaSphere engagement, a stack like this took a pre-revenue company to $480K ARR in 5.5 months.",
+      "Keep it lean: a CRM such as HubSpot, a prospecting and sequencing tool such as Apollo.io, and a way to verify and score contacts such as Clay or Seamless AI. In one SiyaSphere engagement, a stack like this helped a seed-stage company reach $480K in contracted ARR in 5.5 months.",
   },
   {
     question: "Salesforce or HubSpot for a GTM stack?",

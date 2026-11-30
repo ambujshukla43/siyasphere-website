@@ -18,6 +18,15 @@ export default function ContactHero() {
           <p className="text-xl sm:text-2xl text-gray-400 max-w-2xl mx-auto">
             Let&apos;s identify what&apos;s broken in your Go-To-Market systems and how to fix it.
           </p>
+          <p className="mt-6 text-base sm:text-lg text-gray-400">
+            Prefer email? Write to us at{" "}
+            <a
+              href="mailto:contact@siyasphere.in"
+              className="font-semibold text-[#7FC6C4] hover:text-primary-300 underline-offset-4 hover:underline transition-colors"
+            >
+              contact@siyasphere.in
+            </a>
+          </p>
         </motion.div>
       </div>
     </section>
