@@ -39,7 +39,7 @@ async function UnsubscribePage({
           {/* Email Display */}
           {email && (
             <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4">
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">
+              <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">
                 Unsubscribing
               </p>
               <p className="text-gray-200 font-medium break-all">{email}</p>
@@ -69,7 +69,7 @@ async function UnsubscribePage({
 
           {/* Help Links */}
           <div className="border-t border-gray-800 pt-6 space-y-2">
-            <p className="text-xs text-gray-500 uppercase tracking-wider">
+            <p className="text-xs text-gray-400 uppercase tracking-wider">
               Need Help?
             </p>
             <div className="space-y-2">
@@ -91,11 +91,11 @@ async function UnsubscribePage({
 
         {/* Footer */}
         <div className="mt-8 pt-6 border-t border-gray-800 text-center">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-400">
             SiyaSphere • contact@siyasphere.in •{' '}
             <a
               href="https://www.siyasphere.in"
-              className="text-[#7FC6C4] hover:text-[#7FC6C4]/80 transition-colors"
+              className="text-[#7FC6C4] underline underline-offset-4 hover:text-[#7FC6C4]/80 transition-colors"
             >
               www.siyasphere.in
             </a>

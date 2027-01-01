@@ -1,9 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
 import Button from "@/components/ui/Button";
+
+/* Contact already has the full form; the legal pages are not the place to sell. */
+const HIDDEN_ON = ["/contact", "/privacy", "/terms"];
+
+/* True once the page's top section has scrolled under the header. Very tall top sections count as passed after 1.5 screens. */
+const pastTopSection = () => {
+  const top = document.querySelector("main section, main header");
+  const limit = window.innerHeight * 1.5;
+  const end = top ? top.getBoundingClientRect().bottom + window.scrollY - 80 : window.innerHeight;
+  return window.scrollY >= Math.min(end, limit);
+};
 
 export default function BookingBar() {
   const pathname = usePathname();
@@ -15,12 +26,23 @@ export default function BookingBar() {
   const [loading, setLoading] = useState(false);
   const [isClosed, setIsClosed] = useState(false);
 
-  // Hide on privacy and terms pages
-  if (pathname === "/privacy" || pathname === "/terms") {
-    return null;
-  }
+  const [passed, setPassed] = useState(false);
 
-  if (isClosed) {
+  useEffect(() => {
+    const update = () => setPassed(pastTopSection());
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
+
+  // Stays put while someone is using it, even if they scroll back up.
+  const visible = passed || email !== "" || loading || submitted;
+
+  if (isClosed || HIDDEN_ON.includes(pathname)) {
     return null;
   }
 
@@ -92,7 +114,12 @@ export default function BookingBar() {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-gray-950/70 via-gray-900/70 to-gray-950/70 backdrop-blur-md shadow-2xl z-40 border-t border-[#7FC6C4]/20">
+    <aside
+      aria-label="Book a GTM audit"
+      className={`fixed bottom-0 left-0 right-0 bg-gradient-to-r from-gray-950/70 via-gray-900/70 to-gray-950/70 backdrop-blur-md shadow-2xl z-40 border-t border-[#7FC6C4]/20 transition-[transform,visibility] duration-300 ease-out motion-reduce:transition-none ${
+        visible ? "visible translate-y-0" : "invisible translate-y-full"
+      }`}
+    >
       <div className="container-custom py-2 md:py-2.5">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 relative">
           {/* Close Button */}
@@ -111,14 +138,14 @@ export default function BookingBar() {
               <svg className="w-4 h-4 text-[#7FC6C4]" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
               </svg>
-              <h3 className="text-white font-semibold text-sm">Ready to transform your GTM?</h3>
+              <p className="text-white font-semibold text-sm">Ready to transform your GTM?</p>
             </div>
             <p className="text-gray-300 text-xs mt-0.5">Schedule your free audit today.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="flex-1 md:flex-initial flex gap-2 w-full md:w-auto items-center">
             {error && (
-              <p className="text-red-400 text-xs whitespace-nowrap hidden md:block">{error}</p>
+              <p role="alert" className="text-red-400 text-xs whitespace-nowrap hidden md:block">{error}</p>
             )}
             <div className="hidden" aria-hidden="true">
               <input
@@ -136,11 +163,13 @@ export default function BookingBar() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
+                aria-label="Email address"
+                autoComplete="email"
                 disabled={loading}
                 className="w-full px-3 py-2 bg-white/10 backdrop-blur-sm border border-[#7FC6C4]/30 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7FC6C4] focus:border-[#7FC6C4] text-xs transition-all disabled:opacity-50"
               />
               {error && (
-                <p className="md:hidden text-red-400 text-xs whitespace-nowrap absolute top-full mt-0.5 left-0">{error}</p>
+                <p role="alert" className="md:hidden text-red-400 text-xs whitespace-nowrap absolute top-full mt-0.5 left-0">{error}</p>
               )}
             </div>
             <Button
@@ -154,6 +183,6 @@ export default function BookingBar() {
           </form>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

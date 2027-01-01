@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AboutHero from "@/components/sections/AboutHero";
 import AboutContent from "@/components/sections/AboutContent";
 import CTASection from "@/components/sections/CTASection";
+import MotionProvider from "@/components/ui/MotionProvider";
 
 export const metadata: Metadata = {
   title: "About SiyaSphere | GTM & RevOps Experts",
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <MotionProvider>
       <AboutHero />
       <AboutContent />
       <CTASection />
-    </>
+    </MotionProvider>
   );
 }
 

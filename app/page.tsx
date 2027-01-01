@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
-import ValueProposition from "@/components/sections/ValueProposition";
-import GTMFlow from "@/components/sections/GTMFlow";
+import CaseResults from "@/components/sections/CaseResults";
+import LeadRoutingDemo from "@/components/sections/LeadRoutingDemo";
+import MotionProvider from "@/components/ui/MotionProvider";
 import CoreOfferings from "@/components/sections/CoreOfferings";
 import SocialProof from "@/components/sections/SocialProof";
 import CTASection from "@/components/sections/CTASection";
@@ -23,16 +24,16 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    <MotionProvider>
       <Hero />
       <SocialProof />
-      <ValueProposition />
-      <GTMFlow />
+      <CaseResults />
+      <LeadRoutingDemo />
       <CoreOfferings />
       <GTMTechStack />
       <FAQ />
       <CTASection />
-    </>
+    </MotionProvider>
   );
 }
 

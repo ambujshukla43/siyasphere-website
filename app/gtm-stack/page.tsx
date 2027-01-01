@@ -207,7 +207,7 @@ export default function GTMStackPage() {
                     </span>
                     <div className="min-w-0">
                       <h3 className="text-xl font-semibold text-white mb-2">
-                        <span className="font-mono text-sm text-gray-500 mr-2">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-mono text-sm text-gray-400 mr-2">{String(i + 1).padStart(2, "0")}</span>
                         {layer.name}
                       </h3>
                       <p className="text-gray-300 leading-relaxed mb-4">{layer.role}</p>
@@ -249,7 +249,7 @@ export default function GTMStackPage() {
             </div>
             <p className="text-sm text-gray-400 mt-6">
               See a lean early-stage stack in action:{" "}
-              <Link href="/case-studies/outbound-gtm-launch-apollo-seamless-ai" className="text-[#7FC6C4] hover:opacity-80">
+              <Link href="/case-studies/outbound-gtm-launch-apollo-seamless-ai" className="text-[#7FC6C4] underline underline-offset-4 hover:opacity-80">
                 $0 to $480K ARR in 5.5 months →
               </Link>
             </p>

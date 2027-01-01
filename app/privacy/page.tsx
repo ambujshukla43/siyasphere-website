@@ -131,7 +131,7 @@ export default function PrivacyPolicy() {
           <p className="text-gray-400 text-lg mb-2">
             Last updated: January 13, 2026
           </p>
-          <p className="text-gray-500 text-base">
+          <p className="text-gray-400 text-base">
             We&apos;re committed to protecting your data and being transparent about how we use it.
           </p>
         </div>

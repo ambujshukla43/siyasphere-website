@@ -1,10 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import Card from "@/components/ui/Card";
-import { useState } from "react";
+import ContactHero from "@/components/sections/ContactHero";
+import OfferingGraphic, { type OfferingGraphicName } from "@/components/sections/OfferingGraphic";
+import type { BuildStage } from "@/components/sections/BuildGraphic";
 import Button from "@/components/ui/Button";
 import { track } from "@vercel/analytics";
+
+const expectations: { title: string; text: string; graphic: OfferingGraphicName }[] = [
+  { title: "30-minute discovery call", text: "We'll discuss your current GTM challenges and goals.", graphic: "align" },
+  { title: "Full audit", text: "We'll analyze your tech stack, data flows and processes.", graphic: "integrate" },
+  { title: "Clear recommendations", text: "You'll receive a detailed report with prioritized next steps.", graphic: "automate" },
+];
+
+const fields = [
+  { name: "email", label: "Email address", type: "email", placeholder: "you@company.com", autoComplete: "email", required: true },
+  { name: "name", label: "Full name", type: "text", placeholder: "", autoComplete: "name", required: false },
+  { name: "company", label: "Company", type: "text", placeholder: "", autoComplete: "organization", required: false },
+  { name: "phone", label: "Phone number", type: "tel", placeholder: "", autoComplete: "tel", required: false },
+] as const;
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -105,208 +121,111 @@ export default function ContactForm() {
     }
   };
 
-  if (submitted) {
-    return (
-      <section className="section-padding bg-gray-950">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="max-w-2xl mx-auto"
-          >
-            <Card className="text-center p-12">
-              <div className="w-16 h-16 bg-primary-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg
-                  className="w-8 h-8 text-primary-400"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <h2 className="text-2xl font-bold text-gray-100 mb-4">
-                Thank You!
-              </h2>
-              <p className="text-gray-400 mb-6">
-                We&apos;ve received your request. Our team will reach out within 24 hours to
-                schedule your GTM audit.
-              </p>
-              <Button href="/" variant="primary">
-                Return to Home
-              </Button>
-            </Card>
-          </motion.div>
-        </div>
-      </section>
-    );
-  }
+  const thanks = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (submitted) thanks.current?.focus();
+  }, [submitted]);
+
+  // The drawing connects as details are added, and goes live once the request is sent.
+  const filled = fields.filter((f) => formData[f.name].trim().length > 1).length;
+  const stage = (submitted ? 4 : Math.min(filled, 3)) as BuildStage;
 
   return (
-    <section className="section-padding bg-gray-950">
-      <div className="container-custom">
-        <div className="max-w-3xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Left side - Info */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-1"
-            >
-              <h2 className="text-2xl font-bold text-gray-100 mb-6">
-                What to Expect
-              </h2>
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-semibold text-gray-100 mb-2">
-                    30-Minute Discovery Call
-                  </h3>
-                  <p className="text-gray-400 text-sm">
-                    We&apos;ll discuss your current GTM challenges and goals.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-100 mb-2">
-                    Comprehensive Audit
-                  </h3>
-                  <p className="text-gray-400 text-sm">
-                    We&apos;ll analyze your tech stack, data flows, and processes.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-100 mb-2">
-                    Actionable Recommendations
-                  </h3>
-                  <p className="text-gray-400 text-sm">
-                    You&apos;ll receive a detailed report with prioritized next steps.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+    <>
+      <section className="py-14 lg:py-20 bg-gradient-to-br from-gray-950 via-gray-900 to-primary-950">
+        <div className="container-custom grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <ContactHero stage={stage} />
 
-            {/* Right side - Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-2"
-            >
-              <Card>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {error && (
-                    <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
-                      {error}
-                    </div>
-                  )}
-                  
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-sm font-medium text-gray-300 mb-2"
-                    >
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="your@email.com"
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-primary-400 focus:border-primary-400"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm font-medium text-gray-300 mb-2"
-                    >
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="John Doe"
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-primary-400 focus:border-primary-400"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="company"
-                      className="block text-sm font-medium text-gray-300 mb-2"
-                    >
-                      Company
-                    </label>
-                    <input
-                      type="text"
-                      id="company"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      placeholder="Your Company"
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-primary-400 focus:border-primary-400"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="block text-sm font-medium text-gray-300 mb-2"
-                    >
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+1 (555) 000-0000"
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-primary-400 focus:border-primary-400"
-                    />
-                  </div>
-
-                  {/* Honeypot field - hidden from users */}
-                  <div className="hidden" aria-hidden="true">
-                    <label htmlFor="website">Website</label>
-                    <input
-                      type="text"
-                      id="website"
-                      name="website"
-                      value={formData.website}
-                      onChange={handleChange}
-                      tabIndex={-1}
-                      autoComplete="off"
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    className="w-full mt-6"
-                    disabled={loading}
-                  >
-                    {loading ? "Submitting..." : "Request Audit"}
-                  </Button>
-                </form>
+          {submitted ? (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+              <Card className="py-14 text-center">
+                <svg viewBox="0 0 64 64" fill="none" className="mx-auto mb-6 h-16 w-16" aria-hidden="true">
+                  <circle cx={32} cy={32} r={32} fill="#7FC6C4" fillOpacity={0.2} />
+                  <motion.path
+                    d="M20 33l8 8 16-18"
+                    stroke="#7FC6C4"
+                    strokeWidth={4}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+                  />
+                </svg>
+                <h2 ref={thanks} tabIndex={-1} className="mb-4 text-2xl font-bold text-gray-100 outline-none">Thank you</h2>
+                <p className="mb-6 text-gray-400">
+                  We&apos;ve received your request. Our team will reach out within 24 hours to schedule your GTM audit.
+                </p>
+                <Button href="/" variant="primary">Return to Home</Button>
               </Card>
             </motion.div>
-          </div>
+          ) : (
+            <Card>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {error && (
+                  <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+                    {error}
+                  </div>
+                )}
+
+                {fields.map((field) => (
+                  <div key={field.name}>
+                    <label htmlFor={field.name} className="mb-2 block text-sm font-medium text-gray-300">
+                      {field.label}
+                      {!field.required && <span className="font-normal text-gray-400"> (optional)</span>}
+                    </label>
+                    <input
+                      type={field.type}
+                      id={field.name}
+                      name={field.name}
+                      required={field.required}
+                      autoComplete={field.autoComplete}
+                      value={formData[field.name]}
+                      onChange={handleChange}
+                      placeholder={field.placeholder}
+                      className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-gray-100 placeholder-gray-500 focus:border-primary-400 focus:ring-2 focus:ring-primary-400"
+                    />
+                  </div>
+                ))}
+
+                {/* Honeypot field - hidden from users */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input type="text" id="website" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+                </div>
+
+                <Button type="submit" variant="primary" className="w-full" disabled={loading}>
+                  {loading ? "Submitting..." : "Request Audit"}
+                </Button>
+              </form>
+            </Card>
+          )}
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="section-padding bg-gray-950">
+        <div className="container-custom">
+          <h2 className="mb-12 text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-100">What to Expect</h2>
+          <ol className="grid gap-10 md:grid-cols-3 lg:gap-14">
+            {expectations.map((item, i) => (
+              <motion.li
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="group"
+              >
+                <div className="rounded-xl border border-gray-800 bg-gray-900 px-4 py-7">
+                  <OfferingGraphic name={item.graphic} />
+                </div>
+                <h3 className="mb-2 mt-6 text-xl font-semibold text-white">{item.title}</h3>
+                <p className="text-gray-400">{item.text}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </>
   );
 }
-

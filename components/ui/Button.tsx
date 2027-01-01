@@ -44,7 +44,7 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={combinedClassName}>
+      <Link href={href} onClick={onClick} className={combinedClassName}>
         {children}
       </Link>
     );

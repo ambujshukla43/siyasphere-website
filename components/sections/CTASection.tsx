@@ -35,7 +35,8 @@ export default function CTASection() {
             </Button>
             <Button
               href="/case-studies"
-              className="border-2 border-[#7FC6C4] text-white hover:bg-[#7FC6C4]/10 text-lg px-8 py-4"
+              variant="outline"
+              className="text-lg px-8 py-4"
             >
               View Case Studies
             </Button>

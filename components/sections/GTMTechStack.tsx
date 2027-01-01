@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 
 type Tool = { name: string; abbr: string; category: string; use: string };
@@ -69,47 +69,6 @@ const lanes: Lane[] = [
   },
 ];
 
-const metrics = [
-  { label: "Integrations", end: 30, suffix: "+", prefix: "" },
-  { label: "Avg MQL Lift", end: 47, suffix: "%", prefix: "" },
-  { label: "Forecast Accuracy", end: 94, suffix: "%", prefix: "" },
-  { label: "Speed-to-Lead", end: 2, suffix: " min", prefix: "<" },
-];
-
-function Counter({
-  end,
-  suffix,
-  prefix,
-  inView,
-}: {
-  end: number;
-  suffix: string;
-  prefix: string;
-  inView: boolean;
-}) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let frame = 0;
-    const totalFrames = 80;
-    const timer = setInterval(() => {
-      frame++;
-      setCount(Math.round((frame / totalFrames) * end));
-      if (frame >= totalFrames) clearInterval(timer);
-    }, 20);
-    return () => clearInterval(timer);
-  }, [inView, end]);
-
-  return (
-    <>
-      {prefix}
-      {count}
-      {suffix}
-    </>
-  );
-}
-
 function ToolNode({
   tool,
   laneColor,
@@ -153,8 +112,9 @@ function ToolNode({
         >
           {tool.abbr}
         </span>
-        <span className="text-[11px] text-gray-300 font-medium leading-tight truncate">
+        <span className="text-sm text-gray-300 font-medium leading-tight truncate">
           {tool.name}
+          <span className="sr-only">: {tool.use}</span>
         </span>
       </motion.div>
 
@@ -215,7 +175,7 @@ function Connector({
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}
-          className="absolute left-1/2 -translate-x-1/2 rounded-full"
+          className="absolute left-1/2 -translate-x-1/2 rounded-full motion-reduce:hidden"
           style={{
             width: "5px",
             height: "5px",
@@ -268,38 +228,6 @@ export default function GTMTechStack() {
 
       <div className="container-custom relative z-10">
 
-        {/* Metric counters */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-14">
-          {metrics.map((m, i) => (
-            <motion.div
-              key={m.label}
-              initial={{ opacity: 0, y: 14 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="text-center px-4 py-4 rounded-xl border"
-              style={{
-                background: "rgba(0,212,255,0.04)",
-                borderColor: "rgba(0,212,255,0.15)",
-              }}
-            >
-              <div
-                className="text-2xl xl:text-3xl font-bold font-mono mb-0.5"
-                style={{ color: "#00D4FF" }}
-              >
-                <Counter
-                  end={m.end}
-                  suffix={m.suffix}
-                  prefix={m.prefix}
-                  inView={isInView}
-                />
-              </div>
-              <div className="text-[10px] text-gray-500 uppercase tracking-widest">
-                {m.label}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -310,7 +238,8 @@ export default function GTMTechStack() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 font-mono tracking-tight">
             The AI-Powered Revenue Stack
             <span
-              className="inline-block w-[3px] h-[0.85em] align-middle ml-1"
+              aria-hidden="true"
+              className="inline-block w-[3px] h-[0.85em] align-middle ml-1 motion-reduce:!animate-none"
               style={{
                 background: "#00D4FF",
                 animation: "cursor-blink 1s step-end infinite",
@@ -320,7 +249,7 @@ export default function GTMTechStack() {
             />
           </h2>
           <p className="text-gray-400 text-base max-w-xl mx-auto">
-            Every tool connected. Every signal captured. Revenue flowing end-to-end.
+            The tools we work with at each stage, and what each one is for.
           </p>
         </motion.div>
 
@@ -341,6 +270,7 @@ export default function GTMTechStack() {
                     initial={{ opacity: 0, y: -8 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.4, delay: li * 0.07 }}
+                    aria-pressed={activeLane === lane.id}
                     onClick={() =>
                       setActiveLane(activeLane === lane.id ? null : lane.id)
                     }
@@ -352,7 +282,7 @@ export default function GTMTechStack() {
                     }}
                   >
                     <span
-                      className="text-[9px] font-bold uppercase tracking-widest"
+                      className="text-xs font-semibold"
                       style={{ color: lane.color }}
                     >
                       {lane.label}
@@ -397,6 +327,7 @@ export default function GTMTechStack() {
               <button
                 className="w-full flex items-center justify-between px-4 py-3 text-left"
                 style={{ background: `${lane.color}0A` }}
+                aria-expanded={expandedLane === lane.id}
                 onClick={() =>
                   setExpandedLane(expandedLane === lane.id ? null : lane.id)
                 }
@@ -410,6 +341,7 @@ export default function GTMTechStack() {
                 <motion.span
                   animate={{ rotate: expandedLane === lane.id ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
+                  aria-hidden="true"
                   className="text-gray-500 text-xs"
                 >
                   ▼
@@ -466,8 +398,8 @@ export default function GTMTechStack() {
           ))}
         </div>
 
-        <p className="text-center text-[10px] text-gray-700 mt-8 hidden lg:block uppercase tracking-widest">
-          Click a lane to focus · Hover a tool to inspect
+        <p className="text-center text-sm text-gray-400 mt-8 hidden lg:block">
+          Click a column to focus it, or hover over a tool to see what it does.
         </p>
       </div>
     </section>

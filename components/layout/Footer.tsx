@@ -83,7 +83,7 @@ export default function Footer() {
           {/* Links */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="font-semibold text-gray-100 mb-4">{category}</h3>
+              <h2 className="font-semibold text-gray-100 mb-4">{category}</h2>
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.href}>

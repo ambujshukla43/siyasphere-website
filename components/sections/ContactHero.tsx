@@ -1,35 +1,36 @@
 "use client";
 
 import { motion } from "framer-motion";
+import BuildGraphic, { type BuildStage } from "@/components/sections/BuildGraphic";
 
-export default function ContactHero() {
+const captions = [
+  "Today: good tools, not connected",
+  "First, a plan",
+  "Then everything gets connected",
+  "Each part is checked",
+  "Request sent. We'll take it from here",
+];
+
+export default function ContactHero({ stage }: { stage: BuildStage }) {
   return (
-    <section className="section-padding bg-gradient-to-br from-gray-950 via-gray-900 to-primary-950">
-      <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-100 mb-6">
-            Book a GTM Audit
-          </h1>
-          <p className="text-xl sm:text-2xl text-gray-400 max-w-2xl mx-auto">
-            Let&apos;s identify what&apos;s broken in your Go-To-Market systems and how to fix it.
-          </p>
-          <p className="mt-6 text-base sm:text-lg text-gray-400">
-            Prefer email? Write to us at{" "}
-            <a
-              href="mailto:contact@siyasphere.in"
-              className="font-semibold text-[#7FC6C4] hover:text-primary-300 underline-offset-4 hover:underline transition-colors"
-            >
-              contact@siyasphere.in
-            </a>
-          </p>
-        </motion.div>
+    <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }}>
+      <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold text-gray-100 leading-[1.1] tracking-tight mb-6">
+        Book a{" "}
+        <span className="bg-gradient-to-r from-[#7FC6C4] to-cyan-400 bg-clip-text text-transparent">GTM Audit</span>
+      </h1>
+      <p className="text-lg sm:text-xl text-gray-400 max-w-xl">
+        Let&apos;s find what&apos;s broken in your Go-To-Market systems and how to fix it.
+      </p>
+      <p className="mt-4 text-gray-400">
+        Prefer email? Write to{" "}
+        <a href="mailto:contact@siyasphere.in" className="font-semibold text-[#7FC6C4] underline-offset-4 hover:underline">
+          contact@siyasphere.in
+        </a>
+      </p>
+      <div className="mt-8 hidden max-w-[420px] lg:block">
+        <BuildGraphic stage={stage} label="Four go-to-market tools that connect as you fill in the form" className="h-auto w-full" />
+        <p className="mt-2 text-center text-gray-400">{captions[stage]}</p>
       </div>
-    </section>
+    </motion.div>
   );
 }
-

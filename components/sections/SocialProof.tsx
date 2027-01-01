@@ -53,7 +53,7 @@ export default function SocialProof() {
           transition={{ duration: 0.6 }}
           className="text-center text-sm font-semibold text-gray-400 uppercase tracking-wider mb-8"
         >
-          Integrated with leading GTM platforms
+          Platforms we connect
         </motion.p>
         <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
