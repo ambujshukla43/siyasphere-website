@@ -60,7 +60,197 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
+    .animate-marquee,
+    .animate-blob {
+      animation: none;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Hero system graphic */
+  .iso {
+    overflow: visible;
+  }
+
+  .iso-stage {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .iso-stage path,
+  .iso-stage ellipse {
+    stroke: #7fc6c4;
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    transition: fill 0.3s;
+  }
+
+  .iso-top {
+    fill: #17333f;
+  }
+
+  .iso-left {
+    fill: #10222f;
+  }
+
+  .iso-right {
+    fill: #0b1824;
+  }
+
+  .iso-stage.is-active path,
+  .iso-stage.is-active ellipse {
+    stroke: #0b1824;
+  }
+
+  .iso-stage.is-active .iso-top {
+    fill: #7fc6c4;
+  }
+
+  .iso-stage.is-active .iso-left {
+    fill: #2f6d74;
+  }
+
+  .iso-stage.is-active .iso-right {
+    fill: #1d4a55;
+  }
+
+  /* Build graphic states: disconnected, planned, built */
+  .iso-static {
+    cursor: default;
+  }
+
+  .iso-static path,
+  .iso-static ellipse {
+    transition: fill 0.5s, stroke 0.5s;
+  }
+
+  .iso-stage.is-loose path,
+  .iso-stage.is-loose ellipse {
+    fill: #1f2937;
+    stroke: #6b7280;
+  }
+
+  .iso-stage.is-planned path,
+  .iso-stage.is-planned ellipse {
+    fill: transparent;
+    stroke-dasharray: 4 4;
+  }
+
+  .iso-link {
+    fill: none;
+    stroke: #7fc6c4;
+    stroke-width: 2.5;
+    stroke-dasharray: 8 6;
+  }
+
+  .iso-link.is-flowing {
+    stroke: #22d3ee;
+    animation: route-flow 0.7s linear infinite;
+  }
+
+  /* Case study map: each tile carries its category colour in --accent */
+  .case-tile path {
+    stroke: var(--accent);
+    stroke-opacity: 0.6;
+  }
+
+  .case-tile.is-active .iso-top {
+    fill: var(--accent);
+  }
+
+  .case-tile.is-active .iso-left {
+    fill: color-mix(in srgb, var(--accent) 55%, #0b1824);
+  }
+
+  .case-tile.is-active .iso-right {
+    fill: color-mix(in srgb, var(--accent) 35%, #0b1824);
+  }
+
+  .iso-stage.case-tile.is-active .iso-lift {
+    transform: translateY(-26px);
+  }
+
+  .iso-lift {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .iso-stage.is-active .iso-lift {
+    transform: translateY(-10px);
+  }
+
+  .iso-stage text {
+    fill: #d1d5db;
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  .iso-stage.is-active text {
+    fill: #ffffff;
+  }
+
+  .iso-hit {
+    fill: transparent;
+  }
+
+  .iso-stage:focus-visible .iso-hit {
+    stroke: #22d3ee;
+    stroke-width: 2;
+  }
+
+  .iso-route {
+    fill: none;
+    stroke: #7fc6c4;
+    stroke-opacity: 0.55;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
+  }
+
+  /* Service card graphics: lines flow while the card is hovered */
+  .offering-graphic .flow {
+    stroke-dasharray: 5 6;
+  }
+
+  .group:hover .offering-graphic .flow {
+    animation: offering-flow 0.7s linear infinite;
+  }
+
+  @keyframes offering-flow {
+    to {
+      stroke-dashoffset: -11;
+    }
+  }
+
+  /* Lead routing demo */
+  .route-line {
+    stroke: #374151;
+    stroke-width: 1.5;
+  }
+
+  .route-line.is-active {
+    stroke: #7fc6c4;
+    stroke-width: 3;
+    stroke-dasharray: 8 6;
+    animation: route-flow 0.7s linear infinite;
+  }
+
+  @keyframes route-flow {
+    to {
+      stroke-dashoffset: -14;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iso-lift {
+      transition: none;
+    }
+
+    .route-line.is-active,
+    .iso-link.is-flowing,
+    .group:hover .offering-graphic .flow {
       animation: none;
     }
   }

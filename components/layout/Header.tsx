@@ -46,6 +46,7 @@ export default function Header() {
             className="md:hidden p-2 text-gray-300"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             <svg
               className="w-6 h-6"
@@ -85,7 +86,7 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <Button href="/contact" variant="primary" className="w-full">
+                <Button href="/contact" variant="primary" className="w-full" onClick={() => setMobileMenuOpen(false)}>
                   Book a GTM Audit
                 </Button>
               </div>

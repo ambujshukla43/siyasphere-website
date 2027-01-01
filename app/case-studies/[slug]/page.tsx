@@ -1,10 +1,16 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CTASection from "@/components/sections/CTASection";
+import CaseSteps from "@/components/sections/CaseSteps";
+import CompareBars, { FunnelBars } from "@/components/sections/CompareBars";
+import OfferingGraphic from "@/components/sections/OfferingGraphic";
+import MotionProvider from "@/components/ui/MotionProvider";
+import { caseVisuals } from "@/lib/caseVisuals";
 import {
   caseStudies,
-  CATEGORY_COLORS,
+  getCategoryColors,
   getCaseStudy,
   getRelatedCaseStudies,
 } from "@/lib/caseStudies";
@@ -41,7 +47,8 @@ export default function CaseStudyPage({ params }: Props) {
   const cs = getCaseStudy(params.slug);
   if (!cs) notFound();
 
-  const color = CATEGORY_COLORS[cs.category] ?? "#00D4FF";
+  const { color, text } = getCategoryColors(cs.category);
+  const visual = caseVisuals[cs.slug];
   const related = getRelatedCaseStudies(cs);
   const relatedSolutions = solutions.filter((s) => s.caseStudySlugs.includes(cs.slug));
   const url = `${baseUrl}/case-studies/${cs.slug}`;
@@ -76,7 +83,7 @@ export default function CaseStudyPage({ params }: Props) {
   };
 
   return (
-    <>
+    <MotionProvider>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -88,10 +95,10 @@ export default function CaseStudyPage({ params }: Props) {
 
       <article style={{ background: "#080D1A" }}>
         {/* Header */}
-        <header className="pt-24 pb-12 border-b" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
-          <div className="container-custom max-w-4xl">
+        <header className="pt-12 pb-12 lg:pt-16 border-b" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
+          <div className="container-custom">
             <nav aria-label="breadcrumb" className="mb-8">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+              <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-400">
                 <li>
                   <Link href="/" className="hover:text-gray-300">Home</Link>
                 </li>
@@ -104,23 +111,21 @@ export default function CaseStudyPage({ params }: Props) {
               </ol>
             </nav>
 
-            <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span
-                className="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border"
-                style={{ color, borderColor: `${color}40`, background: `${color}12` }}
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-7">
+                <p className="mb-4 text-gray-400">
+                  <span className="font-semibold" style={{ color: text }}>{cs.category}</span> for {cs.client}
+                </p>
+                <h1 className="text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight mb-6">{cs.title}</h1>
+                <p className="text-lg text-gray-300 leading-relaxed">{cs.summary}</p>
+              </div>
+              <div
+                className="group rounded-2xl border p-6 sm:p-10 lg:col-span-5"
+                style={{ background: "#0D1427", borderColor: "rgba(255,255,255,0.07)", "--accent": color } as CSSProperties}
               >
-                {cs.category}
-              </span>
-              <span className="text-xs text-gray-500 uppercase tracking-wider">
-                {cs.client} · {cs.clientType}
-              </span>
+                <OfferingGraphic name={visual?.graphic ?? "integrate"} className="sm:h-[200px]" />
+              </div>
             </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
-              {cs.title}
-            </h1>
-
-            <p className="text-lg text-gray-300 leading-relaxed">{cs.summary}</p>
 
             {/* Highlights */}
             <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
@@ -131,7 +136,7 @@ export default function CaseStudyPage({ params }: Props) {
                   style={{ background: `${color}0C`, borderColor: `${color}25` }}
                 >
                   <dt className="sr-only">{h.label}</dt>
-                  <dd className="text-3xl font-bold font-mono leading-none mb-2" style={{ color }}>
+                  <dd className="text-3xl font-bold leading-none tracking-tight mb-2" style={{ color: text }}>
                     {h.value}
                   </dd>
                   <dd className="text-sm text-gray-400 leading-snug">{h.label}</dd>
@@ -142,9 +147,9 @@ export default function CaseStudyPage({ params }: Props) {
         </header>
 
         {/* Body */}
-        <div className="container-custom max-w-4xl py-14">
-          <div className="grid lg:grid-cols-[1fr_15rem] gap-12">
-            <div className="space-y-12 min-w-0">
+        <div className="container-custom py-14">
+          <div className="grid lg:grid-cols-[1fr_20rem] gap-12 lg:gap-16">
+            <div className="space-y-14 min-w-0 max-w-3xl">
               <section>
                 <h2 className="text-2xl font-bold text-white mb-4">The challenge</h2>
                 <ul className="space-y-3">
@@ -159,30 +164,26 @@ export default function CaseStudyPage({ params }: Props) {
 
               <section>
                 <h2 className="text-2xl font-bold text-white mb-6">What we built</h2>
-                <ol className="space-y-6">
-                  {cs.approach.map((step, i) => (
-                    <li key={step.title} className="flex gap-4">
-                      <span
-                        className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border text-sm font-bold font-mono"
-                        style={{ color, borderColor: `${color}50` }}
-                      >
-                        {i + 1}
-                      </span>
-                      <div>
-                        <h3 className="font-semibold text-white mb-1">{step.title}</h3>
-                        <p className="text-gray-400 leading-relaxed">{step.detail}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+                <CaseSteps steps={cs.approach} color={color} textColor={text} />
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-white mb-4">Results</h2>
+                <h2 className="text-2xl font-bold text-white mb-6">Results</h2>
+                {visual && (visual.comparisons || visual.funnel) && (
+                  <div className="mb-8 rounded-2xl border p-6 sm:p-8" style={{ background: "#0D1427", borderColor: "rgba(255,255,255,0.07)" }}>
+                    {visual.comparisons && <CompareBars comparisons={visual.comparisons} accent={color} />}
+                    {visual.funnel && <FunnelBars funnel={visual.funnel} accent={color} />}
+                    {visual.comparisons && (
+                      <p className="mt-6 text-sm text-gray-400">
+                        Grey is before, color is after.{visual.indexed && " Shown relative to a starting value of 100."}
+                      </p>
+                    )}
+                  </div>
+                )}
                 <ul className="space-y-3">
                   {cs.results.map((r) => (
                     <li key={r} className="flex items-start gap-3 text-gray-200">
-                      <span className="mt-0.5 flex-shrink-0" style={{ color }} aria-hidden="true">✓</span>
+                      <span className="mt-0.5 flex-shrink-0" style={{ color: text }} aria-hidden="true">✓</span>
                       {r}
                     </li>
                   ))}
@@ -204,44 +205,44 @@ export default function CaseStudyPage({ params }: Props) {
               )}
 
               <section
-                className="rounded-2xl border-l-4 p-6"
-                style={{ borderColor: color, background: "#0D1427" }}
+                className="rounded-2xl border p-6 sm:p-8"
+                style={{ borderColor: `${color}60`, background: `${color}0C` }}
               >
-                <h2 className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color }}>
+                <h2 className="text-xl font-bold mb-3" style={{ color: text }}>
                   Key takeaway
                 </h2>
-                <p className="text-gray-200 leading-relaxed">{cs.takeaway}</p>
+                <p className="text-lg text-gray-200 leading-relaxed">{cs.takeaway}</p>
               </section>
             </div>
 
             {/* At a glance */}
             <aside className="lg:sticky lg:top-24 h-fit rounded-2xl border p-6" style={{ background: "#0D1427", borderColor: "rgba(255,255,255,0.07)" }}>
-              <h2 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-5">At a glance</h2>
+              <h2 className="text-xl font-bold text-white mb-5">At a glance</h2>
               <dl className="space-y-4 text-sm">
                 <div>
-                  <dt className="text-gray-500">Client</dt>
+                  <dt className="text-gray-400">Client</dt>
                   <dd className="text-gray-200">{cs.client}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Team</dt>
+                  <dt className="text-gray-400">Team</dt>
                   <dd className="text-gray-200">{cs.clientType}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Focus</dt>
+                  <dt className="text-gray-400">Focus</dt>
                   <dd className="text-gray-200">{cs.category}</dd>
                 </div>
                 {cs.timeline && (
                   <div>
-                    <dt className="text-gray-500">Timeline</dt>
+                    <dt className="text-gray-400">Timeline</dt>
                     <dd className="text-gray-200">{cs.timeline}</dd>
                   </div>
                 )}
                 {relatedSolutions.length > 0 && (
                   <div>
-                    <dt className="text-gray-500">Related solutions</dt>
+                    <dt className="text-gray-400">Related solutions</dt>
                     {relatedSolutions.map((s) => (
                       <dd key={s.slug}>
-                        <Link href={`/solutions/${s.slug}`} className="text-[#7FC6C4] hover:opacity-80">
+                        <Link href={`/solutions/${s.slug}`} className="inline-block py-1 text-[#7FC6C4] hover:opacity-80">
                           {s.navLabel}
                         </Link>
                       </dd>
@@ -249,13 +250,13 @@ export default function CaseStudyPage({ params }: Props) {
                   </div>
                 )}
                 <div>
-                  <dt className="text-gray-500 mb-2">Stack</dt>
+                  <dt className="text-gray-400 mb-2">Stack</dt>
                   <dd className="flex flex-wrap gap-1.5">
                     {cs.tools.map((t) => (
                       <span
                         key={t}
-                        className="text-[11px] px-2 py-0.5 rounded-md border font-medium"
-                        style={{ color: `${color}CC`, borderColor: `${color}30`, background: `${color}0A` }}
+                        className="text-xs px-2 py-1 rounded-md border font-medium"
+                        style={{ color: text, borderColor: `${color}30`, background: `${color}0A` }}
                       >
                         {t}
                       </span>
@@ -269,25 +270,24 @@ export default function CaseStudyPage({ params }: Props) {
 
         {/* Related */}
         <section className="border-t py-14" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
-          <div className="container-custom max-w-4xl">
+          <div className="container-custom">
             <h2 className="text-2xl font-bold text-white mb-6">Related case studies</h2>
             <div className="grid sm:grid-cols-3 gap-4">
               {related.map((r) => {
-                const rColor = CATEGORY_COLORS[r.category] ?? "#00D4FF";
+                const rColors = getCategoryColors(r.category);
                 return (
                   <Link
                     key={r.slug}
                     href={`/case-studies/${r.slug}`}
                     className="group rounded-xl border p-5 transition-colors hover:border-white/20"
-                    style={{ background: "#0D1427", borderColor: "rgba(255,255,255,0.07)" }}
+                    style={{ background: "#0D1427", borderColor: "rgba(255,255,255,0.07)", "--accent": rColors.color } as CSSProperties}
                   >
-                    <div className="text-2xl font-bold font-mono mb-1" style={{ color: rColor }}>
+                    <OfferingGraphic name={caseVisuals[r.slug]?.graphic ?? "integrate"} className="mb-5" />
+                    <div className="text-2xl font-bold tracking-tight mb-1" style={{ color: rColors.text }}>
                       {r.keyMetric}
                     </div>
-                    <div className="text-xs text-gray-500 mb-3">{r.keyMetricLabel}</div>
-                    <div className="text-sm font-semibold text-gray-200 group-hover:text-white leading-snug">
-                      {r.cardTitle}
-                    </div>
+                    <div className="text-sm text-gray-400 mb-3">{r.keyMetricLabel}</div>
+                    <div className="font-semibold text-gray-200 group-hover:text-white leading-snug">{r.cardTitle}</div>
                   </Link>
                 );
               })}
@@ -300,6 +300,6 @@ export default function CaseStudyPage({ params }: Props) {
       </article>
 
       <CTASection />
-    </>
+    </MotionProvider>
   );
 }

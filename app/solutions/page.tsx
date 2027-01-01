@@ -4,10 +4,11 @@ import SolutionsGrid from "@/components/sections/SolutionsGrid";
 import GTMSystemFilm from "@/components/sections/GTMSystemFilm";
 import SolutionsDifferentiation from "@/components/sections/SolutionsDifferentiation";
 import SolutionsCTA from "@/components/sections/SolutionsCTA";
+import MotionProvider from "@/components/ui/MotionProvider";
 
 export const metadata: Metadata = {
-  title: "GTM Solutions | RevOps, Marketing Automation & Tech Integration | SiyaSphere",
-  description: "Comprehensive GTM solutions including RevOps transformation, marketing automation, tech stack integration, sales analytics, lead routing, and AI-powered workflows. Proven for B2B SaaS companies.",
+  title: "GTM Solutions: RevOps, Automation & AI | SiyaSphere",
+  description: "GTM solutions for B2B SaaS: RevOps, lead routing, Salesforce, attribution, forecasting, tech stack integration and AI workflows with human review.",
   keywords: "RevOps solutions, marketing automation platforms, GTM tech stack, sales analytics, lead routing, data integration, Salesforce, HubSpot, Marketo, Pardot, Outreach",
   openGraph: {
     title: "GTM Solutions | SiyaSphere",
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
 
 export default function SolutionsPage() {
   return (
-    <>
+    <MotionProvider>
       <SolutionsHero />
       <SolutionsGrid />
       <GTMSystemFilm />
       <SolutionsDifferentiation />
       <SolutionsCTA />
-    </>
+    </MotionProvider>
   );
 }
 

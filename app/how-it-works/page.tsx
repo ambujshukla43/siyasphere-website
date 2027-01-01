@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import HowItWorksHero from "@/components/sections/HowItWorksHero";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import CTASection from "@/components/sections/CTASection";
+import MotionProvider from "@/components/ui/MotionProvider";
 
 export const metadata: Metadata = {
   title: "Our Process | 8-Week GTM Transformation | SiyaSphere",
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <>
+    <MotionProvider>
       <HowItWorksHero />
       <ProcessSteps />
       <CTASection />
-    </>
+    </MotionProvider>
   );
 }
 

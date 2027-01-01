@@ -31,6 +31,12 @@ export const CATEGORY_COLORS: Record<string, string> = {
   "GTM Launch": "#F97316",
 };
 
+/** Category colour for text. RevOps purple is lightened because the base shade is hard to read on dark. */
+export function getCategoryColors(category: string) {
+  const color = CATEGORY_COLORS[category] ?? "#00D4FF";
+  return { color, text: category === "RevOps" ? "#A78BFA" : color };
+}
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-prospecting-engine-seamless-ai-clay",

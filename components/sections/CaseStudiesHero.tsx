@@ -1,138 +1,99 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { Box } from "@/components/ui/iso";
+import { caseStudies, getCategoryColors } from "@/lib/caseStudies";
 
-const stats = [
-  { label: "B2B Clients Served", end: 40, suffix: "+", prefix: "" },
-  { label: "Leads Processed", end: 2.4, suffix: "M+", prefix: "", decimals: 1 },
-  { label: "Avg Pipeline Lift", end: 3.2, suffix: "x", prefix: "", decimals: 1 },
-  { label: "Avg MQL Improvement", end: 47, suffix: "%", prefix: "" },
-];
+const COLUMNS = 5;
+const PITCH = 1.5;
 
-function StatCounter({
-  end,
-  suffix,
-  prefix,
-  decimals = 0,
-  inView,
-}: {
-  end: number;
-  suffix: string;
-  prefix: string;
-  decimals?: number;
-  inView: boolean;
-}) {
-  const [val, setVal] = useState(0);
+/* One tile per case study, drawn back to front so nearer tiles overlap the ones behind. */
+const tiles = caseStudies
+  .map((cs, index) => ({ cs, index, x: (index % COLUMNS) * PITCH, y: Math.floor(index / COLUMNS) * PITCH }))
+  .sort((a, b) => a.x + a.y - (b.x + b.y));
 
-  useEffect(() => {
-    if (!inView) return;
-    let frame = 0;
-    const total = 90;
-    const timer = setInterval(() => {
-      frame++;
-      const v = (frame / total) * end;
-      setVal(v);
-      if (frame >= total) clearInterval(timer);
-    }, 18);
-    return () => clearInterval(timer);
-  }, [inView, end]);
-
-  return (
-    <>
-      {prefix}
-      {val.toFixed(decimals)}
-      {suffix}
-    </>
-  );
-}
+const arrow = "flex h-11 w-11 items-center justify-center rounded-lg border border-gray-700 text-gray-300 transition-colors hover:border-[#00D4FF] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]";
 
 export default function CaseStudiesHero() {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { amount: 0.3 });
+  const reduced = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [touring, setTouring] = useState(true);
+
+  // Steps through the projects until the visitor picks one.
+  useEffect(() => {
+    if (!inView || reduced || !touring) return;
+    const timer = setTimeout(() => setActive((active + 1) % caseStudies.length), 3200);
+    return () => clearTimeout(timer);
+  }, [active, inView, reduced, touring]);
+
+  const select = (index: number) => {
+    setTouring(false);
+    setActive((index + caseStudies.length) % caseStudies.length);
+  };
+
+  const cs = caseStudies[active];
+  const { text } = getCategoryColors(cs.category);
 
   return (
-    <section
-      ref={ref}
-      className="relative overflow-hidden pt-24 pb-16"
-      style={{ background: "#0A0F1E" }}
-    >
-      {/* grid overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
-      {/* radial glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="container-custom relative z-10">
+    <section className="py-14 lg:py-20" style={{ background: "#0A0F1E" }}>
+      <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto text-center mb-14"
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
         >
-          <div
-            className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-5 border"
-            style={{
-              color: "#00D4FF",
-              borderColor: "rgba(0,212,255,0.3)",
-              background: "rgba(0,212,255,0.07)",
-            }}
-          >
-            Client Results
+          <div>
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold text-white mb-6 leading-[1.1] tracking-tight">
+              Real Results, <span className="whitespace-nowrap" style={{ color: "#00D4FF" }}>Real Revenue</span>
+            </h1>
+            <p className="text-lg sm:text-xl text-gray-400 max-w-xl leading-relaxed">
+              {caseStudies.length} projects where B2B teams fixed broken GTM systems. Each one shows the problem, what we built and what changed.
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-5 leading-tight">
-            Real Results,{" "}
-            <span style={{ color: "#00D4FF" }}>Real Revenue</span>
-          </h1>
-          <p className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto">
-            How B2B companies use SiyaSphere to fix broken GTM systems and scale pipeline with AI.
-          </p>
-        </motion.div>
 
-        {/* Animated stat bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.45, delay: 0.2 + i * 0.08 }}
-              className="rounded-xl border px-5 py-5 text-center"
-              style={{
-                background: "rgba(0,212,255,0.04)",
-                borderColor: "rgba(0,212,255,0.15)",
-              }}
-            >
-              <div
-                className="text-3xl xl:text-4xl font-bold font-mono mb-1"
-                style={{ color: "#00D4FF" }}
-              >
-                <StatCounter
-                  end={s.end}
-                  suffix={s.suffix}
-                  prefix={s.prefix}
-                  decimals={s.decimals}
-                  inView={isInView}
-                />
+          <div ref={ref} className="rounded-2xl border p-5 sm:p-6" style={{ background: "#0D1427", borderColor: "rgba(255,255,255,0.07)" }}>
+            {/* Mouse and touch shortcut. Keyboard users have the arrows below and the full list. */}
+            <svg viewBox="-180 -76 480 322" className="iso mx-auto h-auto w-full max-w-[520px]" aria-hidden="true">
+              {tiles.map(({ cs: item, index, x, y }) => (
+                <g
+                  key={item.slug}
+                  className={`iso-stage case-tile${index === active ? " is-active" : ""}`}
+                  style={{ "--accent": getCategoryColors(item.category).color } as CSSProperties}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && select(index)}
+                  onClick={() => select(index)}
+                >
+                  <g className="iso-lift">
+                    <Box x={x} y={y} z={0} w={1.25} d={1.25} h={0.35} />
+                  </g>
+                </g>
+              ))}
+            </svg>
+
+            <div className="mt-5 flex items-end justify-between gap-4 border-t border-gray-800 pt-5">
+              <motion.div key={cs.slug} initial={{ opacity: 0.2, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: "easeOut" }} className="min-h-[132px] min-w-0">
+                <p className="text-sm text-gray-400">{cs.category}</p>
+                <p className="mt-1 text-3xl font-bold tracking-tight" style={{ color: text }}>{cs.keyMetric}</p>
+                <p className="text-gray-300">{cs.keyMetricLabel}</p>
+                <Link href={`/case-studies/${cs.slug}`} className="mt-3 inline-block font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                  Read the case study
+                </Link>
+              </motion.div>
+              <div className="flex flex-shrink-0 gap-2">
+                <button type="button" aria-label="Previous case study" onClick={() => select(active - 1)} className={arrow}>
+                  <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5" /></svg>
+                </button>
+                <button type="button" aria-label="Next case study" onClick={() => select(active + 1)} className={arrow}>
+                  <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
+                </button>
               </div>
-              <div className="text-[10px] text-gray-500 uppercase tracking-widest">
-                {s.label}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

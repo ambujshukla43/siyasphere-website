@@ -2,64 +2,56 @@
 
 import { motion } from "framer-motion";
 import Card from "@/components/ui/Card";
-import LineIcon, { type IconName } from "@/components/ui/LineIcon";
+import OfferingGraphic, { type OfferingGraphicName } from "@/components/sections/OfferingGraphic";
 import Link from "next/link";
 
-function OfferingIcon({ name }: { name: IconName }) {
-  return (
-    <div className="relative h-14 w-14 rounded-2xl border border-[#7FC6C4]/30 bg-gradient-to-br from-[#7FC6C4]/20 via-[#7FC6C4]/5 to-transparent flex items-center justify-center shadow-[0_0_24px_-6px_rgba(127,198,196,0.45)] transition-all duration-300 group-hover:border-[#7FC6C4]/60 group-hover:shadow-[0_0_32px_-4px_rgba(127,198,196,0.6)]">
-      <LineIcon name={name} className="h-7 w-7 text-[#7FC6C4]" />
-    </div>
-  );
-}
-
-const offerings: { title: string; description: string; tools: string[]; icon: IconName; href: string }[] = [
+const offerings: { title: string; description: string; tools: string[]; graphic: OfferingGraphicName; href: string }[] = [
   {
     title: "GTM Tech Stack Integration",
     description:
-      "Connect your entire go-to-market ecosystem. We integrate Salesforce, marketing automation, ABM, and enrichment tools into one unified system.",
+      "Salesforce, marketing automation, ABM and enrichment tools connected, so every team works from the same records.",
     tools: ["Salesforce", "Salesforce Account Engagement", "Marketo", "Outreach", "Demandbase", "ZoomInfo", "Lusha", "Apollo"],
-    icon: "network",
+    graphic: "integrate",
     href: "/solutions/ai-gtm-tech-stack",
   },
   {
     title: "Intelligent Lead Routing & Qualification",
     description:
-      "Smart routing based on territory, account fit, SDR capacity, and deal probability. Real-time deduplication, enrichment, and lead scoring.",
+      "Leads are cleaned, scored and sent to the right rep based on territory, account fit and who has capacity.",
     tools: ["Lead Routing", "Deduplication", "Enrichment", "Lead Scoring"],
-    icon: "route",
+    graphic: "route",
     href: "/solutions/lead-routing",
   },
   {
     title: "Revenue Operations & Analytics",
     description:
-      "Complete funnel visibility from demand generation to closed-won deals. Accurate attribution, forecasting, and revenue insights.",
+      "One view of the funnel, from first campaign to closed deal, with attribution and forecasts leadership can agree on.",
     tools: ["Funnel Analytics", "Attribution", "Revenue Dashboards", "Forecasting"],
-    icon: "trend",
+    graphic: "analyse",
     href: "/solutions/revops-consulting",
   },
   {
     title: "Sales & Marketing Automation",
     description:
-      "Salesforce Flow and API-based automation that scales. Automate lead processing, campaign optimization, and SDR workflows.",
+      "Salesforce Flow and API automation takes over lead processing, campaign steps and SDR admin.",
     tools: ["Salesforce Flows", "Campaign Automation", "Workflow Optimization"],
-    icon: "workflow",
+    graphic: "automate",
     href: "/solutions/salesforce-consulting",
   },
   {
     title: "AI-Driven Intelligence & Enrichment",
     description:
-      "Leverage AI for lead scoring, predictive routing, and automated enrichment. Machine learning models that improve with every interaction.",
+      "AI researches accounts, fills in missing data and ranks leads. Your team reviews what matters before it goes out.",
     tools: ["AI Enrichment", "Predictive Analytics", "Smart Routing"],
-    icon: "sparkles",
+    graphic: "enrich",
     href: "/solutions/ai-gtm-workflows",
   },
   {
     title: "GTM Data Migration & Modernisation",
     description:
-      "Move off legacy CRMs and MarTech without downtime or data loss. Normalised, deduplicated data with governance that keeps it clean.",
+      "Move off an old CRM or marketing platform with clean, deduplicated data and rules that keep it that way.",
     tools: ["CRM Migration", "Deduplication", "Data Governance", "Salesforce", "HubSpot"],
-    icon: "database",
+    graphic: "migrate",
     href: "/solutions/crm-data-migration",
   },
 ];
@@ -80,7 +72,7 @@ export default function CoreOfferings() {
             What We Do
           </h2>
           <p className="text-xl text-gray-400">
-            Six core capabilities that transform your Go-To-Market operations.
+            Six ways we fix the systems between your first touch and your closed deal.
           </p>
         </motion.div>
 
@@ -91,14 +83,11 @@ export default function CoreOfferings() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
             >
               <Card hover className="group h-full flex flex-col">
-                <div className="flex items-start justify-between mb-6">
-                  <OfferingIcon name={offering.icon} />
-                  <span className="font-mono text-sm text-gray-600 group-hover:text-[#7FC6C4]/70 transition-colors">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                <div className="mb-7 rounded-lg bg-gray-950/60 px-4 py-5">
+                  <OfferingGraphic name={offering.graphic} />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-100 mb-3">
                   <Link href={offering.href} className="hover:text-[#7FC6C4] transition-colors">

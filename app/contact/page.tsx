@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import ContactHero from "@/components/sections/ContactHero";
 import ContactForm from "@/components/sections/ContactForm";
+import MotionProvider from "@/components/ui/MotionProvider";
 
 export const metadata: Metadata = {
   title: "Book Your Free GTM Audit | Contact SiyaSphere",
@@ -18,8 +18,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <ContactHero />
+    <MotionProvider>
       <ContactForm />
       
       {/* Legal Information Section */}
@@ -40,7 +39,7 @@ export default function ContactPage() {
                     contact@siyasphere.in
                   </a>
                 </p>
-                <p className="pt-2 text-gray-500">UDYAM-MP-23-0206346</p>
+                <p className="pt-2 text-gray-400">UDYAM-MP-23-0206346</p>
               </div>
             </div>
             
@@ -59,7 +58,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </>
+    </MotionProvider>
   );
 }
 

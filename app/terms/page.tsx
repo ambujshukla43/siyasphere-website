@@ -113,7 +113,7 @@ export default function TermsOfService() {
           <p className="text-gray-400 text-lg mb-2">
             Last updated: January 13, 2026
           </p>
-          <p className="text-gray-500 text-base">
+          <p className="text-gray-400 text-base">
             Please read our terms and conditions carefully before using our services.
           </p>
         </div>

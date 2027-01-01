@@ -991,7 +991,7 @@ export default function GTMSystemFilm() {
       <div className="container-custom">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#7FC6C4]/10 border border-[#7FC6C4]/20 mb-5">
-            <span className="w-2 h-2 rounded-full bg-[#7FC6C4] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#7FC6C4] animate-pulse motion-reduce:animate-none" />
             <span className="text-xs font-medium text-[#7FC6C4] tracking-wider uppercase">Live Data Orchestration</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -1011,14 +1011,15 @@ export default function GTMSystemFilm() {
             aria-label="Animated walkthrough of a connected GTM system"
           >
             <div className="h-[2px] w-full bg-gradient-to-r from-[#FF6B6B] via-[#3B82F6] via-[#8B5CF6] to-[#06B6D4]" />
-            <button
-              type="button"
-              onClick={() => (playing ? setPlaying(false) : play())}
-              className="block w-full cursor-pointer focus:outline-none"
-              aria-label={playing ? "Pause walkthrough" : "Play walkthrough"}
-            >
+            <div className="relative">
               <FilmCanvas t={shownT} />
-            </button>
+              <button
+                type="button"
+                onClick={() => (playing ? setPlaying(false) : play())}
+                className="absolute inset-0 h-full w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7FC6C4]"
+                aria-label={playing ? "Pause walkthrough" : "Play walkthrough"}
+              />
+            </div>
 
             {!started && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#060B16]/80 via-[#060B16]/40 to-[#060B16]/20">
@@ -1028,7 +1029,7 @@ export default function GTMSystemFilm() {
                   className="group relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-[#7FC6C4] text-gray-950 shadow-[0_0_60px_-10px_rgba(127,198,196,0.8)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#7FC6C4]/50"
                   aria-label="Play the GTM system walkthrough"
                 >
-                  <span className="absolute inset-0 rounded-full border-2 border-[#7FC6C4] animate-ping opacity-40" />
+                  <span className="absolute inset-0 rounded-full border-2 border-[#7FC6C4] animate-ping motion-reduce:animate-none opacity-40" />
                   <svg viewBox="0 0 24 24" className="ml-1 h-9 w-9 sm:h-10 sm:w-10" fill="currentColor" aria-hidden="true">
                     <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />
                   </svg>

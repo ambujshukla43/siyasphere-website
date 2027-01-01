@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Button from "@/components/ui/Button";
 import SolutionsCTA from "@/components/sections/SolutionsCTA";
 import { getSolution, solutions } from "@/lib/solutions";
-import { CATEGORY_COLORS, getCaseStudy, type CaseStudy } from "@/lib/caseStudies";
+import { getCaseStudy, getCategoryColors, type CaseStudy } from "@/lib/caseStudies";
 
 const baseUrl = "https://www.siyasphere.in";
 const accent = "#7FC6C4";
@@ -90,7 +90,7 @@ export default function SolutionPage({ params }: Props) {
       <header className="pt-24 pb-14 bg-gradient-to-b from-gray-900 to-gray-950 border-b border-[#7FC6C4]/10">
         <div className="container-custom max-w-4xl">
           <nav aria-label="breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-400">
               <li>
                 <Link href="/" className="hover:text-gray-300">Home</Link>
               </li>
@@ -156,7 +156,7 @@ export default function SolutionPage({ params }: Props) {
             <h2 className="text-2xl font-bold text-white mb-2">How we deliver</h2>
             <p className="text-gray-400 mb-8">
               Process first, tools second, with AI doing the heavy lifting and your team in control.{" "}
-              <Link href="/how-it-works" className="text-[#7FC6C4] hover:opacity-80">
+              <Link href="/how-it-works" className="text-[#7FC6C4] underline underline-offset-4 hover:opacity-80">
                 See our 8-week process →
               </Link>
             </p>
@@ -196,7 +196,7 @@ export default function SolutionPage({ params }: Props) {
               <h2 className="text-2xl font-bold text-white mb-6">Results from real engagements</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {proof.map((cs) => {
-                  const color = CATEGORY_COLORS[cs.category] ?? accent;
+                  const color = getCategoryColors(cs.category).text;
                   return (
                     <Link
                       key={cs.slug}
@@ -206,7 +206,7 @@ export default function SolutionPage({ params }: Props) {
                       <div className="text-3xl font-bold font-mono mb-1" style={{ color }}>
                         {cs.keyMetric}
                       </div>
-                      <div className="text-xs text-gray-500 mb-3">{cs.keyMetricLabel}</div>
+                      <div className="text-xs text-gray-400 mb-3">{cs.keyMetricLabel}</div>
                       <div className="text-sm font-semibold text-gray-200 group-hover:text-white leading-snug mb-4">
                         {cs.cardTitle}
                       </div>
